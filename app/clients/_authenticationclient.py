@@ -9,10 +9,10 @@ from typing import List, Optional
 import aiohttp
 from pydantic import BaseModel, ValidationError
 from redis.asyncio import Redis
-import requests
 
 from app.schemas.security import Role, User
 from app.utils.logging import logger
+from security import safe_requests
 
 
 class AsyncGristDocAPI:
@@ -40,7 +40,7 @@ class AsyncGristDocAPI:
         endpoint = "/orgs"
 
         try:
-            response = requests.get(f"{self.base_url}{endpoint}", headers=headers)
+            response = safe_requests.get(f"{self.base_url}{endpoint}", headers=headers)
             return response.status_code == 200
         except Exception as e:
             return False
