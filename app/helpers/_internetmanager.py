@@ -106,7 +106,7 @@ Ne donnes pas d'explication, ne mets pas de guillemets, réponds uniquement avec
         for url in urls:
             try:
                 assert not self.LIMITED_DOMAINS or any([domain in url for domain in self.LIMITED_DOMAINS])
-                response = requests.get(url=url, headers={"User-Agent": self.USER_AGENT})
+                response = requests.get(url=url, headers={"User-Agent": self.USER_AGENT}, timeout=60)
                 assert response.status_code == 200
             except Exception:
                 continue

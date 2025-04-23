@@ -40,7 +40,7 @@ class AsyncGristDocAPI:
         endpoint = "/orgs"
 
         try:
-            response = requests.get(f"{self.base_url}{endpoint}", headers=headers)
+            response = requests.get(f"{self.base_url}{endpoint}", headers=headers, timeout=60)
             return response.status_code == 200
         except Exception as e:
             return False
