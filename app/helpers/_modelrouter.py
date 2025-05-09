@@ -1,5 +1,4 @@
 from itertools import cycle
-import random
 import time
 import traceback
 from urllib.parse import urljoin
@@ -21,6 +20,7 @@ from app.utils.variables import (
     MODEL_TYPE__RERANK,
     ROUTER_STRATEGY__ROUND_ROBIN,
 )
+import secrets
 
 
 class ModelRouter:
@@ -105,7 +105,7 @@ class ModelRouter:
         return client
 
     def _routing_strategy_shuffle(self) -> ModelClient:
-        return random.choice(self._clients)
+        return secrets.choice(self._clients)
 
     def _routing_strategy_round_robin(self) -> ModelClient:
         return next(self._cycle)
