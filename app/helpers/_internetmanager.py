@@ -2,7 +2,6 @@ from io import BytesIO
 from typing import List
 
 from fastapi import UploadFile
-import requests
 
 from app.clients.internet import BaseInternetClient as InternetClient
 from app.helpers.data.chunkers import LangchainRecursiveCharacterTextSplitter
@@ -11,6 +10,7 @@ from app.schemas.chunks import Chunk
 from app.utils.variables import ENDPOINT__CHAT_COMPLETIONS
 
 from ._modelregistry import ModelRegistry
+from security import safe_requests
 
 
 class InternetManager:
@@ -106,7 +106,7 @@ Ne donnes pas d'explication, ne mets pas de guillemets, réponds uniquement avec
         for url in urls:
             try:
                 assert not self.LIMITED_DOMAINS or any([domain in url for domain in self.LIMITED_DOMAINS])
-                response = requests.get(url=url, headers={"User-Agent": self.USER_AGENT})
+                response = safe_requests.get(url=url, headers={"User-Agent": self.USER_AGENT})
                 assert response.status_code == 200
             except Exception:
                 continue

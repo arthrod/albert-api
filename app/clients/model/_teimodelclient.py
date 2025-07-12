@@ -2,7 +2,6 @@ from typing import Optional
 from urllib.parse import urljoin
 
 from openai import AsyncOpenAI
-import requests
 
 from app.clients.model._basemodelclient import BaseModelClient
 from app.utils.variables import (
@@ -13,6 +12,7 @@ from app.utils.variables import (
     ENDPOINT__MODELS,
     ENDPOINT__RERANK,
 )
+from security import safe_requests
 
 
 class TeiModelClient(AsyncOpenAI, BaseModelClient):
@@ -40,7 +40,7 @@ class TeiModelClient(AsyncOpenAI, BaseModelClient):
         url = urljoin(base=str(self.api_url), url=self.ENDPOINT_TABLE[ENDPOINT__MODELS])
         headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else None
 
-        response = requests.get(url=url, headers=headers, timeout=self.timeout)
+        response = safe_requests.get(url=url, headers=headers, timeout=self.timeout)
         assert response.status_code == 200, f"Failed to get models list ({response.status_code})."
 
         response = response.json()
