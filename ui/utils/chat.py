@@ -12,7 +12,7 @@ def generate_stream(messages: List[dict], params: dict, api_key: str, rag: bool,
         prompt = messages[-1]["content"]
         k = params["rag"]["k"] * 2 if rerank else params["rag"]["k"]
         data = {"collections": params["rag"]["collections"], "k": k, "prompt": messages[-1]["content"], "score_threshold": None}
-        response = requests.post(f"{settings.base_url}/search", json=data, headers={"Authorization": f"Bearer {api_key}"})
+        response = requests.post(f"{settings.base_url}/search", json=data, headers={"Authorization": f"Bearer {api_key}"}, timeout=60)
         assert response.status_code == 200, f"{response.status_code} - {response.json()}"
 
         prompt_template = """Réponds à la question suivante de manière claire en te basant sur les extraits de documents ci-dessous. Si les documents ne sont pas pertinents pour répondre à la question, réponds que tu ne sais pas ou réponds directement la question à l'aide de tes connaissances. Réponds en français.
@@ -29,7 +29,7 @@ Les documents sont :
                 "prompt": prompt,
                 "input": [chunk["content"] for chunk in chunks],
             }
-            response = requests.post(f"{settings.base_url}/rerank", json=data, headers={"Authorization": f"Bearer {api_key}"})
+            response = requests.post(f"{settings.base_url}/rerank", json=data, headers={"Authorization": f"Bearer {api_key}"}, timeout=60)
             assert response.status_code == 200, f"{response.status_code} - {response.json()}"
 
             rerank_scores = sorted(response.json()["data"], key=lambda x: x["score"])
